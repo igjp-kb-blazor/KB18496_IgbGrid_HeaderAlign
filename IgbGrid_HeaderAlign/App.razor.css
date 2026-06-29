@@ -1,0 +1,31 @@
+/*ヘッダーテキストを中央配置*/
+::deep .header-center {
+    text-align: center;
+}
+
+/*ヘッダーの左右のパディングを小さくする*/
+::deep igx-grid-header {
+    padding-inline-start: 2px;
+    padding-inline-end: 2px;
+}
+
+/*アイコン領域を右にabsolute配置*/
+::deep .igx-grid-th__icons {
+    position: absolute;
+    right: 2px;
+    top:1px;
+    background: rgb(248, 249, 250);
+    height: calc(var(--header-size) - 2px);
+}
+
+/*数値列の配置をテキスト列と揃える*/
+::deep .igx-grid-th--number {
+    .igx-grid-th__icons {
+        justify-content: flex-end;
+        order: 0;
+
+        .sort-icon {
+            order: 0;
+        }
+    }
+}

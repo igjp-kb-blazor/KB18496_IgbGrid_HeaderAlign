@@ -1,0 +1,32 @@
+<div id="gridContainer">
+    <IgbGrid Data="data"
+             Id="myGrid1"
+             Height="600px"
+             PrimaryKey="@nameof(RowData.Id)"
+             AutoGenerate="false" FilterMode="FilterMode.ExcelStyleFilter" AllowFiltering="true">
+        <IgbColumn Field="@nameof(RowData.Id)" Header="Id" Sortable="true" HeaderClasses="header-center" MinWidth="0" Width="100px" Resizable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(RowData.TestName)" Header="My Test Name" Sortable="true" HeaderClasses="header-center" MinWidth="0" Width="250px" Resizable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(RowData.TestNum)" Header="My Test Number" DataType="GridColumnDataType.Number" Sortable="true" HeaderClasses="header-center" MinWidth="0" Width="170px" Resizable="true"></IgbColumn>
+    </IgbGrid>
+</div>
+
+@code {
+    private List<RowData>? data;
+
+    protected override void OnInitialized()
+    {
+        string[] firstNames = { "Alice", "Bob", "Charlie", "Diana" };
+        string[] lastNames = { "Smith", "Johnson", "Williams", "Brown" };
+        var random = new Random();
+
+        List<RowData> tempData = new();
+        for (int i = 0; i < 20; i++)
+        {
+            string firstName = firstNames[random.Next(0, firstNames.Length)];
+            string lastName = lastNames[random.Next(0, lastNames.Length)];
+            tempData.Add(new() { Id = "test" + i, TestName = firstName + " " + lastName, TestNum = random.Next(0, 100) });
+        }
+
+        data = tempData;
+    }
+}
